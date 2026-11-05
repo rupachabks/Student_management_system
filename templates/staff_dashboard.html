@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Staff Dashboard</title>
+</head>
+<body>
+
+<h1>Staff Dashboard</h1>
+
+<table border="1">
+
+<tr>
+    <th>ID</th>
+    <th>Student ID</th>
+    <th>Category</th>
+    <th>Description</th>
+    <th>Status</th>
+    <th>Action</th>
+</tr>
+
+{% for request in requests %}
+<tr>
+    <td>{{ request[0] }}</td>
+    <td>{{ request[1] }}</td>
+    <td>{{ request[2] }}</td>
+    <td>{{ request[3] }}</td>
+    <td>{{ request[4] }}</td>
+
+    <td>
+        <a href="/update_status/{{ request[0]}}">
+            update
+        </a>
+    </td>
+
+</tr>
+{% endfor %}
+
+</table>
+<br><br>
+<a href="/logout">Logout</a>
+
+</body>
+</html>
