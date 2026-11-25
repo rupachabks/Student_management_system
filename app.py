@@ -17,6 +17,11 @@ Developed using Flask and SQLite as part of
 COM7033 Secure Software Development.
 """
 
+# Security functions used for password hashing
+# and password verification.
+from werkzeug.security import generate_password_hash
+from werkzeug.security import check_password_hash
+
 # Flask components used for routing, handling requests,
 # rendering HTML templates and managing user sessions.
 from flask import Flask, render_template, request, redirect, session
@@ -57,6 +62,9 @@ def register():
         name = request.form['name']
         email = request.form['email']
         password = request.form['password']
+        # Convert plaintext password into a secure hash
+        # before storing it in the database.
+        password_hash = generate_password_hash(password)
 
         # Connect to the SQLite database to
         # store the new student account.
@@ -69,7 +77,7 @@ def register():
         INSERT INTO users
         (student_id, name, course, email, password)
         VALUES (?, ?, ?, ?, ?)
-        """, (student_id, name, course, email, password))
+        """, (student_id, name, course, email, password_hash))
 
         # Save changes permanently to the database.
         conn.commit()
@@ -121,8 +129,8 @@ def login():
         # records stored in the users table.
         cursor.execute("""
         SELECT * FROM users
-        WHERE email = ? AND password = ?
-        """, (email, password))
+        WHERE email = ?
+        """, (email,))
 
         # Retrieve matching user record if
         # authentication is successful.
@@ -134,7 +142,7 @@ def login():
 
         # Create a session for authenticated users
         # and redirect them to the dashboard.
-        if user:
+        if  user and check_password_hash(user[5], password):
 
             # Store user identifier in the session
             # to maintain authenticated access.

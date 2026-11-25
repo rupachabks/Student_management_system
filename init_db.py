@@ -13,6 +13,7 @@ CREATE TABLE IF NOT EXISTS users(
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     student_id TEXT,
     name TEXT,
+    course TEXT,
     email TEXT,
     password TEXT
 )
