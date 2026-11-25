@@ -37,6 +37,18 @@ CREATE TABLE IF NOT EXISTS staff(
 )
 """)
 
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS admin (
+
+    admin_id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+    username TEXT NOT NULL UNIQUE,
+
+    password TEXT NOT NULL
+
+)
+""")
+
 conn.commit()
 
 conn.close()

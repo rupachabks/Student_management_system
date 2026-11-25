@@ -391,6 +391,51 @@ def staff_login():
     # unauthenticated users.
     return render_template('staff_login.html')
 
+# Administrator Login Route
+# Authenticates administrators using hashed passwords
+# and creates an admin session to access admin-only features.
+@app.route('/admin_login', methods=['GET', 'POST'])
+def admin_login():
+
+    if request.method == 'POST':
+
+        username = request.form['username']
+        password = request.form['password']
+
+        conn = sqlite3.connect('database.db')
+        cursor = conn.cursor()
+
+        cursor.execute("""
+        SELECT * FROM admin
+        WHERE username = ?
+        """, (username,))
+
+        admin = cursor.fetchone()
+
+        conn.close()
+
+        if admin and check_password_hash(admin[2], password):
+
+            session['admin'] = username
+
+            return redirect('/admin_dashboard')
+
+        else:
+
+            return "Invalid Admin Login"
+
+    return render_template('admin_login.html')
+
+# Admin dashboard route: checks admin login and displays the dashboard.
+@app.route('/admin_dashboard')
+def admin_dashboard():
+
+    if 'admin' not in session:
+
+        return redirect('/admin_login')
+
+    return render_template('admin_dashboard.html')
+
 # Terminates the current user session and
 # removes all stored authentication data.
 @app.route('/logout')

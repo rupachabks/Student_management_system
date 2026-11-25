@@ -1,0 +1,32 @@
+<!-- Staff authentication form used to access administrative functions -->
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}">
+    <title>Admin Login</title>
+</head>
+<body>
+
+    <h1>Admin Login</h1>
+
+    <form method="POST">
+
+        Username:
+        <input type="text" name="username">
+
+        <br><br>
+
+        Password:
+        <input type="password" name="password">
+
+        <br><br>
+
+        <button type="submit">
+            Login
+        </button>
+
+    </form>
+
+</body>
+</html>
