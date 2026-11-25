@@ -1,7 +1,13 @@
+<!-- Student registration form used to create new user accounts -->
 <!DOCTYPE html>
 <html>
 <head>
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}">
+
     <title>Student Registration</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
 
@@ -12,8 +18,12 @@
     <label>Student ID</label><br>
     <input type="text" name="student_id"><br><br>
 
+
     <label>Name</label><br>
     <input type="text" name="name"><br><br>
+
+    <label> course</label><br>
+    <input type="text" name="course"><br><br>
 
     <label>Email</label><br>
     <input type="email" name="email"><br><br>

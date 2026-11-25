@@ -1,0 +1,96 @@
+/* Main styling for the Student Support Case Management System */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #eef2f7;
+    text-align: center;
+    padding-top: 100px;
+    margin: 0;
+}
+
+h1 {
+    color: #1f3a5f;
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+p {
+    font-size: 20px;
+    margin-bottom: 50px;
+}
+
+/* Navigation buttons */
+a {
+    text-decoration: none;
+    color: white;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    padding: 15px 30px;
+    border-radius: 10px;
+    display: inline-block;
+    margin: 10px;
+    min-width: 180px;
+    font-size: 18px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+a:hover {
+    background: linear-gradient(135deg, #1d4ed8, #1e40af);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Forms */
+input,
+textarea,
+select {
+    width: 250px;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    margin: 5px;
+}
+
+button {
+    background-color: #16a34a;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: #15803d;
+}
+
+/* Tables */
+table {
+    margin: auto;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+th {
+    background-color: #2563eb;
+    color: white;
+}
+
+th,
+td {
+    border: 1px solid #ccc;
+    padding: 12px;
+}
+
+.success-container {
+    width: 500px;
+    margin: 120px auto;
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.success-container h1 {
+    color: #16a34a;
+}

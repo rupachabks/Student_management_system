@@ -1,9 +1,13 @@
+# SQLite database used to store application data.
 import sqlite3
 
+# Create a connection to the database.
 conn = sqlite3.connect('database.db')
 
+# Create cursor object for executing SQL commands.
 cursor = conn.cursor()
 
+# Create users table used for student account information.
 cursor.execute("""
 CREATE TABLE IF NOT EXISTS users(
     id INTEGER PRIMARY KEY AUTOINCREMENT,

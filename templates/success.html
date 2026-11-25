@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}">
+    <title>Success</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<!-- Confirmation page displayed after successful actions -->
+<div class="success-container">
+
+    <h1>{{ message }}</h1>
+
+    <a href="{{ next_page }}">
+        Continue
+    </a>
+
+</div>
+
+</body>
+</html>

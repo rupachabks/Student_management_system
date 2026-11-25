@@ -1,6 +1,9 @@
+<!-- Form used by staff members to update support case information -->
 <!DOCTYPE html>
 <html>
 <head>
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}">
     <title>Update Status</title>
 </head>
 <body>
@@ -20,6 +23,17 @@
             <option>Resolved</option>
 
         </select>
+        
+        <br><br>
+
+        <label>Staff Notes:</label>
+
+        <br>
+
+        <textarea name="staff_notes" 
+                  rows="5" 
+                  cols="50">
+        </textarea>
 
         <br><br>
 
