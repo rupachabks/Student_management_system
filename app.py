@@ -45,6 +45,28 @@ csrf = CSRFProtect(app)
 # stored securely using environment variables.
 app.secret_key = "mysecretkey"
 
+# Audit Log Function
+def log_action(username, action):
+
+    conn = sqlite3.connect('database.db')
+
+    cursor = conn.cursor()
+
+    cursor.execute("""
+    INSERT INTO audit_log
+    (username, action, action_date)
+    VALUES (?, ?, ?)
+    """,
+    (
+        username,
+        action,
+        datetime.now().strftime("%d/%m/%Y %H:%M")
+    ))
+
+    conn.commit()
+
+    conn.close()
+
 # Homepage providing navigation to student registration,
 # student login and staff login services.
 @app.route('/')
@@ -139,8 +161,7 @@ def login():
 
         # Retrieve matching user record if
         # authentication is successful.
-        user = cursor.fetchone()
-
+        user = cursor.fetchone()         
         # Close database connection after
         # authentication has been completed.
         conn.close()
@@ -148,11 +169,12 @@ def login():
         # Create a session for authenticated users
         # and redirect them to the dashboard.
         if  user and check_password_hash(user[5], password):
-
+                   
             # Store user identifier in the session
             # to maintain authenticated access.
             session['student_id']= user[1]
             session['role'] = 'student'
+            log_action(user[1], "Student logged in")
 
             return redirect('/student_dashboard')
 
@@ -336,6 +358,7 @@ def update_status(request_id):
         # Save updated case information
         # to permanent storage.
         conn.commit()
+        log_action(session['staff'], f"Updated support request: {request_id}")
 
         # Close database connection following
         # completion of the update process.
@@ -388,6 +411,7 @@ def staff_login():
             # the current authenticated session.
             session['staff']= username
             session['role'] = 'staff'
+            log_action(username, "Staff member logged in")
             return redirect('/staff_dashboard')
         
         # Display an authentication error when
@@ -426,6 +450,7 @@ def admin_login():
 
             session['admin'] = username
             session['role'] = 'admin'
+            log_action(username, "Administrator logged in")
 
             return redirect('/admin_dashboard')
 
@@ -477,6 +502,7 @@ def create_staff():
         ))
 
         conn.commit()
+        log_action(session['admin'], f"Created staff account: {username}")
 
         conn.close()
 
@@ -498,6 +524,33 @@ def logout():
 
     # Redirect user to the homepage after logout.
     return redirect('/')
+
+# Displays the audit log for administrators to review
+@app.route('/audit_log')
+def audit_log():
+
+    if 'admin' not in session:
+
+        return redirect('/admin_login')
+
+    conn = sqlite3.connect('database.db')
+
+    cursor = conn.cursor()
+
+    cursor.execute("""
+    SELECT *
+    FROM audit_log
+    ORDER BY log_id DESC
+    """)
+
+    logs = cursor.fetchall()
+
+    conn.close()
+
+    return render_template(
+        'audit_log.html',
+        logs=logs
+    )
 
 # Start the Flask development server.
 # Debug mode is enabled for development and

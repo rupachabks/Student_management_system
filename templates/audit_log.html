@@ -1,0 +1,25 @@
+<h1>Audit Log</h1>
+
+<table border="1">
+
+<tr>
+    <th>ID</th>
+    <th>User</th>
+    <th>Action</th>
+    <th>Date</th>
+</tr>
+
+{% for log in logs %}
+
+<tr>
+
+    <td>{{ log[0] }}</td>
+    <td>{{ log[1] }}</td>
+    <td>{{ log[2] }}</td>
+    <td>{{ log[3] }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
