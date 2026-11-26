@@ -1,0 +1,169 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI',sans-serif;
+    height:100vh;
+}
+
+.login-container{
+    display:flex;
+    height:100vh;
+}
+
+.left-side{
+
+    flex:2;
+
+    background:
+    linear-gradient(
+    rgba(25,25,80,0.75),
+    rgba(25,25,80,0.75)
+    ),
+    url("/static/images/student-1.jpg");
+
+    background-size:cover;
+    background-position:center;
+
+    color:white;
+
+    display:flex;
+    align-items:center;
+}
+
+.overlay{
+    padding:60px;
+}
+
+.left-side h1{
+
+    font-size:55px;
+
+    margin-bottom:20px;
+}
+
+.left-side p{
+
+    font-size:22px;
+
+    max-width:600px;
+
+    margin-bottom:40px;
+}
+
+.features{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:20px;
+}
+
+.feature-card{
+
+    background:rgba(255,255,255,0.12);
+
+    backdrop-filter:blur(10px);
+
+    padding:25px;
+
+    border-radius:15px;
+
+    border:1px solid rgba(255,255,255,0.2);
+}
+
+.right-side{
+
+    flex:1;
+
+    background:#241f64;
+
+    color:white;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    padding:50px;
+}
+
+.right-side h2{
+
+    text-align:center;
+
+    margin-bottom:30px;
+}
+
+.right-side input{
+
+    width:100%;
+
+    padding:15px;
+
+    margin-bottom:20px;
+
+    border-radius:10px;
+
+    border:none;
+}
+
+.right-side button{
+
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#7c5cff;
+
+    color:white;
+
+    font-size:18px;
+
+    cursor:pointer;
+}
+
+.right-side button:hover{
+
+    background:#6b4eff;
+}
+
+.register-link{
+
+    text-align:center;
+
+    margin-top:20px;
+
+    color:white;
+
+    font-size:16px;
+
+    width:100%;
+}
+
+.register-link a{
+
+    color:#22d3ee;      /* Bright cyan */
+
+    font-weight:bold;
+
+    text-decoration:none;
+
+    margin-left:5px;
+}
+
+.register-link a:hover{
+
+    color:#67e8f9;
+
+    text-decoration:underline;
+}

@@ -1,22 +1,101 @@
 <!DOCTYPE html>
 <html>
+
 <head>
+
+    <title>Student Support Dashboard</title>
+
     <link rel="stylesheet"
-      href="{{ url_for('static', filename='style.css') }}">
-    <title>Student Dashboard</title>
+    href="{{ url_for('static', filename='student_dashboard.css') }}">
+
 </head>
+
 <body>
 
-    <h1>Student Dashboard</h1>
+    <div class="dashboard-grid">
 
-    <p>Welcome to the Student Support Portal</p>
+    <a href="/submit_request?category=Wellbeing" class="tile pink">
 
-    <a href="/submit_request">Submit Support Request</a>
-    <br><br>
+        <div class="icon">❤️</div>
 
-    <a href="/view_requests">View My Requests</a>
-    <br><br>
-    <a href="/logout">Logout</a>
+        <h2>Wellbeing Support</h2>
+
+        <p>
+            Mental health, welfare and wellbeing support services.
+        </p>
+
+    </a>
+
+    <a href="/submit_request?category=Academic" class="tile navy">
+
+        <div class="icon">📚</div>
+
+        <h2>Academic Support</h2>
+
+        <p>
+            Coursework, assessments and study assistance.
+        </p>
+
+    </a>
+
+    <a href="/submit_request?category=Financial" class="tile orange">
+
+        <div class="icon">💰</div>
+
+        <h2>Financial Support</h2>
+
+        <p>
+            Support relating to fees, funding and finances.
+        </p>
+
+    </a>
+
+    <a href="/submit_request?category=Disability" class="tile purple">
+
+        <div class="icon">♿</div>
+
+        <h2>Disability Support</h2>
+
+        <p>
+            Accessibility and disability support services.
+        </p>
+
+    </a>
+
+    <a href="/submit_request?category=Accommodation" class="tile teal">
+
+        <div class="icon">🏠</div>
+
+        <h2>Accommodation Support</h2>
+
+        <p>
+            Housing and accommodation related support.
+        </p>
+
+    </a>
+
+    <a href="/view_requests" class="tile green">
+
+        <div class="icon">📋</div>
+
+        <h2>My Requests</h2>
+
+        <p>
+            View and track support case progress.
+        </p>
+
+    </a>
+
+    <div class="logout-section">
+
+    <a href="/logout" class="logout-btn">
+
+        🚪 Logout
+
+    </a>
+
+</div>
 
 </body>
+
 </html>

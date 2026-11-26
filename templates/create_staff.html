@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Create Staff</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static',
+filename='style.css') }}">
+
+</head>
+
+<body>
+
+<h1>Create Staff Account</h1>
+
+<form method="POST">
+
+    Username
+    <br>
+    <input type="text"
+           name="username">
+
+    <br><br>
+
+    Password
+    <br>
+    <input type="password"
+           name="password">
+
+    <br><br>
+
+    <button type="submit">
+        Create Staff
+    </button>
+
+</form>
+
+<br>
+
+<a href="/admin_dashboard">
+Back To Dashboard
+</a>
+
+</body>
+</html>

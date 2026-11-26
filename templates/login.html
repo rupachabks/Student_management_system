@@ -2,25 +2,82 @@
 <!DOCTYPE html>
 <html>
 <head>
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='student_login.css') }}"> 
     <title>Login</title>
 </head>
 <body>
-    <link rel="stylesheet"
-      href="{{ url_for('static', filename='style.css') }}">
 
-    <h1>Student Login</h1>
+<div class="login-container">
 
-    <form action="/login" method="POST">
+    <div class="left-side">
 
-        <label>Email</label><br>
-        <input type="email" name="email"><br><br>
+        <div class="overlay">
 
-        <label>Password</label><br>
-        <input type="password" name="password"><br><br>
+            <h1>University Student Support System</h1>
 
-        <button type="submit">Login</button>
+            <p>
+                Submit support requests, track case progress,
+                and access university support services from
+                one secure platform.
+            </p>
 
-    </form>
+            <div class="features">
+
+                <div class="feature-card">
+                    📋 Track Support Requests
+                </div>
+
+                <div class="feature-card">
+                    🔒 Secure Student Access
+                </div>
+
+                <div class="feature-card">
+                    💬 Communicate With Staff
+                </div>
+
+                <div class="feature-card">
+                    ⚡ Real-Time Updates
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="right-side">
+
+        <h2>Student Login</h2>
+
+        <form method="POST">
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Enter Email"
+                required>
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Enter Password"
+                required>
+
+            <button type="submit">
+                Sign In
+            </button>
+
+        </form>
+        <p class="register-link">
+            Don't have an account? 
+            <a href="/register">
+                Register here
+            </a>
+        </p>
+    </div>
+
+</div>
 
 </body>
 </html>

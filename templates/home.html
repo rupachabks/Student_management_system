@@ -5,28 +5,84 @@
 <head>
     <link rel="stylesheet"
       href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='home.css') }}"> 
+
     <title>Student Support System</title>
 </head>
 <body>
+<body>
 
-    <h1>Welcome to the Student Support System</h1>
+<div class="portal-container">
 
-    <p>Welcome to university student support portal</p>
+    <div class="left-panel">
 
-    <br>
+        <h1>University Student Support System</h1>
 
-    <a href="/register">Student Register</a>
+        <p>Select your portal and continue</p>
 
-    <br><br>
+        <div class="icon">
+            🎓
+        </div>
 
-    <a href="/login">Student Login</a>
+    </div>
 
-    <br><br>
+    <div class="right-panel">
 
-    <a href="/staff_login">Staff Login</a>
+        <h2>Select Your Portal</h2>
 
-    <br><br>
-    <a href="/admin_login">Admin Login</a>
+        <p>Choose your role to access the system</p>
+
+        <a href="/register" class="register-button">
+            New Student? Register Here
+        </a>
+
+        <div class="cards">
+
+            <div class="portal-card student">
+                <h3>Student Portal</h3>
+
+                <p>
+                    Submit requests and track support cases.
+                </p>
+
+                <a href="/login">
+                    Student Login
+                </a>
+            </div>
+
+            <div class="portal-card staff">
+                <h3>Staff Login</h3>
+
+                <p>
+                    Manage support requests and update status.
+                </p>
+
+                <a href="/staff_login">
+                    Staff Login
+                </a>
+            </div>
+
+            <div class="portal-card admin">
+                <h3>Admin Login</h3>
+
+                <p>
+                    Create staff accounts and manage administration.
+                </p>
+
+                <a href="/admin_login">
+                    Admin Login
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
 
 </body>
 </html>

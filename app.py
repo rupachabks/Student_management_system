@@ -163,6 +163,7 @@ def login():
 # new support requests for university services.
 @app.route('/submit_request', methods=['GET', 'POST'])
 def submit_request():
+    selected_category = request.args.get('category')
 
     # Process support request information
     # submitted by the student.
@@ -210,7 +211,7 @@ def submit_request():
     message="Request Submitted Successfully"
 )
     # Display the support request submission form.
-    return render_template('submit_request.html')
+    return render_template('submit_request.html', selected_category=selected_category)
 
 # Displays support requests submitted by the
 # currently authenticated student.
@@ -365,8 +366,8 @@ def staff_login():
         # records stored in the staff table.
         cursor.execute("""
         SELECT * FROM staff
-        WHERE username = ? AND password = ?
-        """, (username, password))
+        WHERE username = ?
+        """, (username,))
 
         staff = cursor.fetchone()
 
@@ -376,7 +377,7 @@ def staff_login():
 
         # Create a staff session and grant
         # access to the management dashboard.
-        if staff:
+        if staff and check_password_hash(staff[2], password):
             # Store staff identifier within
             # the current authenticated session.
             session['staff']= username
@@ -435,6 +436,48 @@ def admin_dashboard():
         return redirect('/admin_login')
 
     return render_template('admin_dashboard.html')
+
+# Create Staff Account Route
+@app.route('/create_staff', methods=['GET', 'POST'])
+def create_staff():
+
+    if 'admin' not in session:
+
+        return redirect('/admin_login')
+
+    if request.method == 'POST':
+
+        username = request.form['username']
+
+        password = request.form['password']
+
+        hashed_password = generate_password_hash(
+            password
+        )
+
+        conn = sqlite3.connect('database.db')
+
+        cursor = conn.cursor()
+
+        cursor.execute("""
+        INSERT INTO staff
+        (username, password)
+        VALUES (?, ?)
+        """, (
+            username,
+            hashed_password
+        ))
+
+        conn.commit()
+
+        conn.close()
+
+        return "Staff Account Created Successfully"
+
+    return render_template(
+        'create_staff.html'
+    )
+
 
 # Terminates the current user session and
 # removes all stored authentication data.

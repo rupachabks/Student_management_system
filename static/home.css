@@ -1,0 +1,257 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    font-family:'Segoe UI',sans-serif;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:linear-gradient(
+        135deg,
+        #5b21b6,
+        #7c3aed
+    );
+}
+
+/* Main White Card */
+
+.portal-container{
+
+    width:1400px;
+    max-width:95%;
+    height:700px;
+
+    background:rgb(223, 204, 204);
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    display:flex;
+
+    box-shadow:0 15px 35px rgba(0,0,0,0.25);
+}
+
+/* Left Panel */
+
+.left-panel{
+
+    flex:1;
+
+    background:linear-gradient(
+        135deg,
+        #3b82f6,
+        #c084fc
+    );
+
+    color:white;
+
+    text-align:center;
+
+    padding:80px 30px;
+}
+
+.left-panel h1{
+
+    font-size:42px;
+
+    margin-bottom:20px;
+}
+
+.left-panel p{
+
+    font-size:18px;
+}
+
+.icon{
+
+    font-size:110px;
+
+    margin-top:60px;
+}
+
+/* Right Panel */
+
+.right-panel{
+
+    flex:1.2;
+
+    text-align:center;
+
+    padding:50px;
+}
+
+.right-panel h2{
+
+    color:#374151;
+
+    font-size:36px;
+}
+
+.right-panel > p{
+
+    color:#6b7280;
+
+    margin-top:10px;
+
+    margin-bottom:25px;
+}
+
+/* Register Button */
+
+.register-button{
+
+    display:inline-block;
+
+    text-decoration:none;
+
+    background:#10b981;
+
+    color:white;
+
+    padding:15px 30px;
+
+    border-radius:10px;
+
+    font-weight:bold;
+
+    margin-bottom:35px;
+}
+
+.register-button:hover{
+
+    background:#059669;
+}
+
+/* Cards */
+
+.cards{
+
+    display:flex;
+
+    gap:10px;
+
+    justify-content:center;
+    flex-wrap:nowrap;
+}
+
+.portal-card{
+
+    flex:1;
+
+    border:1px solid #e5e7eb;
+
+    border-radius:15px;
+
+    padding:25px;
+
+    background:white;
+
+    transition:0.3s;
+}
+
+.portal-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 10px 20px rgba(0,0,0,0.1);
+}
+
+.portal-card h3{
+
+    margin-bottom:10px;
+
+    color:#111827;
+}
+
+.portal-card p{
+
+    color:#6b7280;
+
+    margin-bottom:20px;
+}
+
+.portal-card a{
+
+    display:block;
+
+    padding:12px;
+
+    border-radius:8px;
+
+    color:white;
+
+    text-decoration:none;
+
+    font-weight:bold;
+}
+
+.student a{
+    background:#2563eb;
+}
+
+.staff a{
+    background:#16a34a;
+}
+
+.admin a{
+    background:#dc2626;
+}
+
+.student{
+    border-top: 5px solid #2563eb;
+}
+
+.staff{
+    border-top: 5px solid #16a34a;
+}
+
+.admin{
+    border-top: 5px solid #dc2626;
+}
+
+.student{
+
+    background: #f7f8f5;
+
+    border: 2px solid #2563eb;
+
+}
+
+.staff{
+
+    background: #f0fdf4;
+
+    border: 2px solid #16a34a;
+
+}
+
+.admin{
+
+    background: #fef2f2;
+
+    border: 2px solid #dc2626;
+
+}
+
+.portal-card{
+
+    border-radius:15px;
+
+    transition:all 0.3s ease;
+
+}
+
+.portal-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 12px 25px rgba(0,0,0,0.15);
+}
+

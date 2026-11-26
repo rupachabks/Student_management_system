@@ -18,7 +18,46 @@
     <br><br>
 
     Category:
-    <input type="text" name="category">
+
+<select name="category">
+
+    <option value="Academic"
+    {% if selected_category == 'Academic' %}
+    selected
+    {% endif %}>
+    Academic Support
+    </option>
+
+    <option value="Financial"
+    {% if selected_category == 'Financial' %}
+    selected
+    {% endif %}>
+    Financial Support
+    </option>
+
+    <option value="Wellbeing"
+    {% if selected_category == 'Wellbeing' %}
+    selected
+    {% endif %}>
+    Wellbeing Support
+    </option>
+
+    <option value="Disability"
+    {% if selected_category == 'Disability' %}
+    selected
+    {% endif %}>
+    Disability Support
+    </option>
+
+    <option value="Accommodation"
+    {% if selected_category == 'Accommodation' %}
+    selected
+    {% endif %}>
+    Accommodation Support
+    </option>
+
+</select>
+
 
     <br><br>
 
