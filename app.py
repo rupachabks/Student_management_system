@@ -552,6 +552,113 @@ def audit_log():
         logs=logs
     )
 
+# View Staff Accounts Route
+@app.route('/view_staff')
+def view_staff():
+
+    if 'admin' not in session:
+
+        return redirect('/admin_login')
+
+    conn = sqlite3.connect('database.db')
+
+    cursor = conn.cursor()
+
+    cursor.execute("""
+    SELECT *
+    FROM staff
+    """)
+
+    staff_members = cursor.fetchall()
+
+    conn.close()
+
+    return render_template(
+        'view_staff.html',
+        staff_members=staff_members
+    )
+
+# Delete Staff Route
+@app.route('/delete_staff/<int:staff_id>')
+def delete_staff(staff_id):
+
+    if 'admin' not in session:
+
+        return redirect('/admin_login')
+
+    conn = sqlite3.connect('database.db')
+
+    cursor = conn.cursor()
+
+    cursor.execute("""
+    DELETE FROM staff
+    WHERE staff_id = ?
+    """, (staff_id,))
+
+    conn.commit()
+
+    conn.close()
+
+    log_action(
+        session['admin'],
+        f"Deleted Staff Account ID {staff_id}"
+    )
+
+    return redirect('/view_staff')
+
+# Edit Staff Route
+@app.route('/edit_staff/<int:staff_id>',
+           methods=['GET','POST'])
+def edit_staff(staff_id):
+
+    if 'admin' not in session:
+
+        return redirect('/admin_login')
+
+    conn = sqlite3.connect('database.db')
+
+    cursor = conn.cursor()
+
+    if request.method == 'POST':
+
+        username = request.form['username']
+
+        cursor.execute("""
+        UPDATE staff
+        SET username = ?
+        WHERE staff_id = ?
+        """,
+        (
+            username,
+            staff_id
+        ))
+
+        conn.commit()
+
+        log_action(
+            session['admin'],
+            f"Edited Staff Account ID {staff_id}"
+        )
+
+        conn.close()
+
+        return redirect('/view_staff')
+
+    cursor.execute("""
+    SELECT *
+    FROM staff
+    WHERE staff_id = ?
+    """, (staff_id,))
+
+    staff = cursor.fetchone()
+
+    conn.close()
+
+    return render_template(
+        'edit_staff.html',
+        staff=staff
+    )
+
 # Start the Flask development server.
 # Debug mode is enabled for development and
 # should be disabled in a production environment.

@@ -1,0 +1,40 @@
+<h1>Staff Accounts</h1>
+
+<table border="1">
+
+<tr>
+    <th>ID</th>
+    <th>Username</th>
+    <th>Edit</th>
+    <th>Delete</th>
+</tr>
+
+{% for staff in staff_members %}
+
+<tr>
+
+    <td>{{ staff[0] }}</td>
+
+    <td>{{ staff[1] }}</td>
+
+    <td>
+
+        <a href="/edit_staff/{{ staff[0] }}">
+            Edit
+        </a>
+
+    </td>
+
+    <td>
+
+        <a href="/delete_staff/{{ staff[0] }}">
+            Delete
+        </a>
+
+    </td>
+
+</tr>
+
+{% endfor %}
+
+</table>
