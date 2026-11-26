@@ -99,7 +99,7 @@ def student_dashboard():
 
     # Prevent unauthenticated users from
     # accessing protected dashboard resources.
-    if 'student_id' not in session:
+    if session.get('role') != 'student':
         return redirect('/login')
 
     # Display the student dashboard after
@@ -147,6 +147,7 @@ def login():
             # Store user identifier in the session
             # to maintain authenticated access.
             session['student_id']= user[1]
+            session['role'] = 'student'
 
             return redirect('/student_dashboard')
 
@@ -261,7 +262,7 @@ def staff_dashboard():
 
     # Restrict access to authorised staff members
     # and prevent unauthorised dashboard access.
-    if 'staff' not in session:
+    if session.get('role') != 'staff':
         return redirect('/staff_login')
 
     # Connect to the database to retrieve
@@ -381,6 +382,7 @@ def staff_login():
             # Store staff identifier within
             # the current authenticated session.
             session['staff']= username
+            session['role'] = 'staff'
             return redirect('/staff_dashboard')
         
         # Display an authentication error when
@@ -418,6 +420,7 @@ def admin_login():
         if admin and check_password_hash(admin[2], password):
 
             session['admin'] = username
+            session['role'] = 'admin'
 
             return redirect('/admin_dashboard')
 
@@ -431,7 +434,7 @@ def admin_login():
 @app.route('/admin_dashboard')
 def admin_dashboard():
 
-    if 'admin' not in session:
+    if session.get('role') != 'admin':
 
         return redirect('/admin_login')
 

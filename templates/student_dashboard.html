@@ -12,7 +12,27 @@
 
 <body>
 
-    <div class="dashboard-grid">
+ <div class="header">
+
+     <h1>Student Support Services</h1>
+
+     <p>
+
+         Select the support service you require and submit
+         support requests through the secure Student Support
+         Case Management System.
+
+     </p>
+
+     <p class="role-badge">
+
+         Logged in as: {{ session['role']|title }}
+
+     </p>
+
+ </div>
+
+ <div class="dashboard-grid">
 
     <a href="/submit_request?category=Wellbeing" class="tile pink">
 
@@ -85,6 +105,7 @@
         </p>
 
     </a>
+ </div>
 
     <div class="logout-section">
 
