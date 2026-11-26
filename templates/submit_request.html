@@ -11,6 +11,7 @@
 <h1>Submit Support Request</h1>
 
 <form method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
     Student ID:
     <input type="text" name="student_id">

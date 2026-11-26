@@ -16,6 +16,8 @@ Staff members can:
 Developed using Flask and SQLite as part of
 COM7033 Secure Software Development.
 """
+# Import CSRFProtect to protect the application against Cross-Site Request Forgery (CSRF) attacks.
+from flask_wtf.csrf import CSRFProtect
 
 # Security functions used for password hashing
 # and password verification.
@@ -34,6 +36,9 @@ import sqlite3
 
 # Create the Flask application instance.
 app = Flask(__name__)
+
+# Enable CSRF protection for the Flask application.
+csrf = CSRFProtect(app)
 
 # Secret key used to secure user session data.
 # In a production environment this should be
