@@ -89,6 +89,49 @@ def register():
         name = request.form['name']
         email = request.form['email']
         password = request.form['password']
+        # Input Validation
+
+        if not student_id.strip():
+
+            return "Student ID is required"
+
+        if not name.strip():
+
+            return "Name is required"
+
+        if not course.strip():
+
+            return "Course is required"
+
+        if not email.strip():
+
+            return "Email is required"
+
+        if not password.strip():
+
+            return "Password is required"
+
+        if '@' not in email or '.' not in email:
+
+            return "Please enter a valid email address"
+
+        if len(password) < 8:
+
+            return "Password must be at least 8 characters long"
+
+        if not student_id.isdigit():
+
+            return "Student ID must contain numbers only"
+
+        # Check if email already exists
+        conn = sqlite3.connect('database.db')
+        cursor = conn.cursor()
+        cursor.execute("""SELECT * FROM users WHERE email = ?""", (email,))
+        existing_user = cursor.fetchone()
+        if existing_user:
+            conn.close()
+            return "Email already exists"
+        
         # Convert plaintext password into a secure hash
         # before storing it in the database.
         password_hash = generate_password_hash(password)
@@ -202,6 +245,17 @@ def submit_request():
         student_id = request.form['student_id']
         category = request.form['category']
         description = request.form['description']
+        if not category.strip():
+
+          return "Please select a category"
+
+        if not description.strip():
+
+         return "Description is required"
+
+        if len(description) < 10:
+
+          return "Description must be at least 10 characters long"
 
         # Record the request submission date
         # for auditing and case tracking purposes.
@@ -483,7 +537,40 @@ def create_staff():
         username = request.form['username']
 
         password = request.form['password']
+        if not username.strip():
 
+          return "Username is required"
+
+        if not password.strip():
+
+         return "Password is required"
+
+        if len(password) < 8:
+
+         return "Password must be at least 8 characters long"
+
+        # Check if username already exists
+
+         conn = sqlite3.connect('database.db')
+
+         cursor = conn.cursor()
+
+         cursor.execute("""
+            SELECT *
+            FROM staff
+            WHERE username = ?
+            """, (username,))
+
+         existing_staff = cursor.fetchone()
+
+         if existing_staff:
+
+            conn.close()
+
+            return "Username already exists"
+
+            conn.close()
+            
         hashed_password = generate_password_hash(
             password
         )
