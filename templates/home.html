@@ -20,11 +20,17 @@
 
         <h1>University Student Support System</h1>
 
-        <p>Select your portal and continue</p>
+        <p>Supporting student wellbeing, academic success and
+           personal development through secure, accessible and
+           centralised support services.</p>
 
         <div class="icon">
-            🎓
+        
+            <img src="{{ url_for('static', filename='images/student_support_logo.png') }}"
+                 alt="Student Support Icon">
+        
         </div>
+        
 
     </div>
 
@@ -32,7 +38,14 @@
 
         <h2>Select Your Portal</h2>
 
-        <p>Choose your role to access the system</p>
+        <p>
+
+            The Student Support Case Management System provides
+            role-based access for students, support staff and
+            administrators, ensuring secure and efficient
+            management of support requests and case information.
+
+        </p>
 
         <a href="/register" class="register-button">
             New Student? Register Here

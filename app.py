@@ -217,6 +217,7 @@ def login():
             # to maintain authenticated access.
             session['student_id']= user[1]
             session['role'] = 'student'
+            session['student_name'] = user[2]
             log_action(user[1], "Student logged in")
 
             return redirect('/student_dashboard')
@@ -391,6 +392,7 @@ def update_status(request_id):
         # staff notes from the management form.
         status = request.form['status']
         staff_notes = request.form['staff_notes']
+        assigned_staff = request.form['assigned_staff']
 
         # Record the most recent modification
         # date to support auditing and tracking.
@@ -405,9 +407,9 @@ def update_status(request_id):
         # store the latest case management details.
         cursor.execute("""
         UPDATE support_requests
-        SET status = ?, staff_notes = ?, last_updated_date = ?
+        SET status = ?, staff_notes = ?, assigned_staff = ?, last_updated_date = ?
         WHERE request_id = ?
-        """, (status, staff_notes, last_updated_date, request_id))
+        """, (status, staff_notes, assigned_staff, last_updated_date, request_id))
 
         # Save updated case information
         # to permanent storage.
@@ -464,6 +466,7 @@ def staff_login():
             # Store staff identifier within
             # the current authenticated session.
             session['staff']= username
+            session['staff_name'] = username
             session['role'] = 'staff'
             log_action(username, "Staff member logged in")
             return redirect('/staff_dashboard')

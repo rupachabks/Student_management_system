@@ -5,10 +5,18 @@
 }
 
 body{
-
     font-family:'Segoe UI',sans-serif;
 
-    background:#eef2f7;
+    background:
+        linear-gradient(
+            rgba(255,255,255,0.5),
+            rgba(255,255,255,0.5)
+        ),
+        url('/static/images/student_background.jpg');
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
 
     padding:30px;
 }
@@ -31,7 +39,7 @@ body{
 
 .header p{
 
-    color:#64748b;
+    color:#0a0d11;
 
     font-size:18px;
 

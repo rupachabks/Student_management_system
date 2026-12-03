@@ -1,0 +1,146 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Segoe UI',sans-serif;
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:
+    linear-gradient(
+        135deg,
+        #4facfe,
+        #7b61ff,
+        #b5179e
+    );
+}
+
+.login-container{
+
+    position:relative;
+}
+
+.profile-circle{
+
+    width:100px;
+
+    height:100px;
+
+    background:#2e86ab;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:45px;
+
+    color:white;
+
+    margin:auto;
+
+    position:relative;
+
+    top:50px;
+
+    z-index:2;
+
+    box-shadow:0 8px 15px rgba(0,0,0,0.2);
+}
+
+.login-card{
+
+    width:450px;
+
+    background:rgba(255,255,255,0.25);
+
+    backdrop-filter:blur(15px);
+
+    border-radius:25px;
+
+    padding:80px 40px 40px;
+
+    text-align:center;
+
+    box-shadow:0 12px 35px rgba(0,0,0,0.2);
+}
+
+.login-card h1{
+
+    color:white;
+
+    margin-bottom:15px;
+
+    font-size:42px;
+}
+
+.login-text{
+
+    color:#f8fafc;
+
+    line-height:1.6;
+
+    margin-bottom:30px;
+
+    font-size:15px;
+}
+
+.login-card input{
+
+    width:100%;
+
+    padding:15px;
+
+    margin:10px 0;
+
+    border:none;
+
+    border-radius:10px;
+
+    font-size:16px;
+}
+
+.login-card button{
+
+    width:100%;
+
+    padding:15px;
+
+    margin-top:20px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#2e86ab;
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.login-card button:hover{
+
+    background:#1f6f8b;
+
+    transform:translateY(-2px);
+}
