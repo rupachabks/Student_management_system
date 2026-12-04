@@ -235,6 +235,8 @@ def login():
 # new support requests for university services.
 @app.route('/submit_request', methods=['GET', 'POST'])
 def submit_request():
+    if 'student_id' not in session:
+        return redirect('/login')
     selected_category = request.args.get('category')
 
     # Process support request information
