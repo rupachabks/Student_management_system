@@ -217,6 +217,7 @@ def login():
             # to maintain authenticated access.
             session['student_id']= user[1]
             session['role'] = 'student'
+            session['student_name'] = user[2]
             log_action(user[1], "Student logged in")
 
             return redirect('/student_dashboard')
@@ -234,6 +235,8 @@ def login():
 # new support requests for university services.
 @app.route('/submit_request', methods=['GET', 'POST'])
 def submit_request():
+    if 'student_id' not in session:
+        return redirect('/login')
     selected_category = request.args.get('category')
 
     # Process support request information
@@ -351,7 +354,6 @@ def staff_dashboard():
     conn = sqlite3.connect('database.db')
     cursor = conn.cursor()
 
-    ...
 
     conn = sqlite3.connect('database.db')
     cursor = conn.cursor()
@@ -391,6 +393,7 @@ def update_status(request_id):
         # staff notes from the management form.
         status = request.form['status']
         staff_notes = request.form['staff_notes']
+        assigned_staff = session['staff']
 
         # Record the most recent modification
         # date to support auditing and tracking.
@@ -405,9 +408,9 @@ def update_status(request_id):
         # store the latest case management details.
         cursor.execute("""
         UPDATE support_requests
-        SET status = ?, staff_notes = ?, last_updated_date = ?
+        SET status = ?, staff_notes = ?, assigned_support = ?, last_updated_date = ?
         WHERE request_id = ?
-        """, (status, staff_notes, last_updated_date, request_id))
+        """, (status, staff_notes, assigned_staff, last_updated_date, request_id))
 
         # Save updated case information
         # to permanent storage.
@@ -464,6 +467,7 @@ def staff_login():
             # Store staff identifier within
             # the current authenticated session.
             session['staff']= username
+            session['staff_name'] = username
             session['role'] = 'staff'
             log_action(username, "Staff member logged in")
             return redirect('/staff_dashboard')
@@ -534,7 +538,7 @@ def create_staff():
 
     if request.method == 'POST':
 
-        username = request.form['username']
+        username = request.form['username'].strip().lower()
 
         password = request.form['password']
         if not username.strip():
@@ -551,25 +555,25 @@ def create_staff():
 
         # Check if username already exists
 
-         conn = sqlite3.connect('database.db')
+        conn = sqlite3.connect('database.db')
 
-         cursor = conn.cursor()
+        cursor = conn.cursor()
 
-         cursor.execute("""
+        cursor.execute("""
             SELECT *
             FROM staff
-            WHERE username = ?
+            WHERE LOWER(username) = ?
             """, (username,))
 
-         existing_staff = cursor.fetchone()
-
-         if existing_staff:
+        existing_staff = cursor.fetchone()
+        
+        if existing_staff:
 
             conn.close()
 
             return "Username already exists"
 
-            conn.close()
+        conn.close()
             
         hashed_password = generate_password_hash(
             password

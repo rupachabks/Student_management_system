@@ -6,17 +6,21 @@
 
 body{
     min-height:100vh;
-    font-family:'Segoe UI',sans-serif;
 
     display:flex;
     justify-content:center;
     align-items:center;
 
-    background:linear-gradient(
-        135deg,
-        #5b21b6,
-        #7c3aed
-    );
+    background:
+        linear-gradient(
+            rgba(91,33,182,0.7),
+            rgba(124,58,237,0.7)
+        ),
+        url("/static/images/university.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
 /* Main White Card */

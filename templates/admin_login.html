@@ -3,31 +3,58 @@
 <html>
 <head>
     <link rel="stylesheet"
-      href="{{ url_for('static', filename='style.css') }}">
+      href="{{ url_for('static', filename='admin_login.css') }}">
     <title>Admin Login</title>
 </head>
 <body>
 
-    <h1>Admin Login</h1>
+<div class="login-container">
 
-    <form method="POST">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="profile-circle">
+        🛡️
+    </div>
 
-        Username:
-        <input type="text" name="username">
+    <div class="login-card">
 
-        <br><br>
+        <h1>Administrator Portal</h1>
 
-        Password:
-        <input type="password" name="password">
+        <p class="login-text">
 
-        <br><br>
+            Access the Administrator Portal to manage staff
+            accounts, oversee system operations and maintain
+            secure administration of the Student Support
+            Case Management System.
 
-        <button type="submit">
-            Login
-        </button>
+        </p>
 
-    </form>
+        <form method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <input
+            type="text"
+            name="username"
+            placeholder="Username"
+            required>
+
+            <input
+            type="password"
+            name="password"
+            placeholder="Password"
+            required>
+
+            <button type="submit">
+
+                ADMIN LOGIN
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
 
 </body>
 </html>

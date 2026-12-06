@@ -6,42 +6,78 @@
 
 <link rel="stylesheet"
 href="{{ url_for('static',
-filename='style.css') }}">
+filename='create_staff.css') }}">
 
 </head>
 
 <body>
 
-<h1>Create Staff Account</h1>
+<div class="container">
 
-<form method="POST">
-    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="form-card">
 
-    Username
-    <br>
-    <input type="text"
-           name="username">
+        <div class="header">
 
-    <br><br>
+            <div class="icon">
+                👤
+            </div>
 
-    Password
-    <br>
-    <input type="password"
-           name="password">
+            <h1>Create Staff Account</h1>
 
-    <br><br>
+            <p>
 
-    <button type="submit">
-        Create Staff
-    </button>
+                Create authorised staff accounts for the
+                Student Support Case Management System.
+                Staff accounts can review support requests,
+                update case progress and maintain secure
+                support records.
 
-</form>
+            </p>
 
-<br>
+        </div>
 
-<a href="/admin_dashboard">
-Back To Dashboard
-</a>
+        <form method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <div class="input-group">
+
+                <label>Username</label>
+
+                <input
+                type="text"
+                name="username"
+                required>
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Password</label>
+
+                <input
+                type="password"
+                name="password"
+                required>
+
+            </div>
+
+            <button type="submit">
+
+                Create Staff Account
+
+            </button>
+
+        </form>
+
+        <a href="/admin_dashboard" class="back-btn">
+
+            ← Back to Dashboard
+
+        </a>
+
+    </div>
+
+</div>
 
 </body>
 </html>

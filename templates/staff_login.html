@@ -3,31 +3,55 @@
 <html>
 <head>
     <link rel="stylesheet"
-      href="{{ url_for('static', filename='style.css') }}">
+      href="{{ url_for('static', filename='staff_login.css') }}">
     <title>Staff Login</title>
 </head>
 <body>
 
-    <h1>Staff Login</h1>
+<div class="login-container">
 
-    <form method="POST">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="profile-circle">
+        👤
+    </div>
 
-        Username:
-        <input type="text" name="username">
+    <div class="login-card">
 
-        <br><br>
+        <h1>Staff Login</h1>
 
-        Password:
-        <input type="password" name="password">
+        <p class="login-text">
 
-        <br><br>
+            Access the Staff Support Management Portal to
+            review student support requests, update case
+            status and maintain secure support records.
 
-        <button type="submit">
-            Login
-        </button>
+        </p>
 
-    </form>
+        <form method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <input
+            type="text"
+            name="username"
+            placeholder="Username"
+            required>
+
+            <input
+            type="password"
+            name="password"
+            placeholder="Password"
+            required>
+
+            <button type="submit">
+
+                LOGIN
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
 
 </body>
 </html>

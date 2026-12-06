@@ -4,30 +4,79 @@
     <title>Administrator Dashboard</title>
 
     <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
+          href="{{ url_for('static', filename='admin_dashboard.css') }}">
 </head>
 
 <body>
 
-<h1>Administrator Dashboard</h1>
+<div class="admin-container">
 
-<a href="/create_staff">
-    Create Staff Account
-</a>
+    <div class="admin-header">
 
-<br><br>
-<a href="/view_logs">
-    View System Logs        
-</a>
+        <h1>Administrator Dashboard</h1>
 
-<a href="/view_staff">
-    View Staff Accounts
-</a>
+        <p>
 
-<br><br>
-<a href="/logout">
-    Logout
-</a>
+            Welcome back, {{ session['admin'] }}.
+            Manage staff accounts, monitor system activity
+            and oversee secure operation of the Student
+            Support Case Management System.
 
+        </p>
+
+    </div>
+
+    <div class="admin-cards">
+
+        <a href="/create_staff" class="admin-card blue">
+
+            <div class="card-icon">👤</div>
+
+            <h2>Create Staff Account</h2>
+
+            <p>
+                Register and manage authorised staff members.
+            </p>
+
+        </a>
+
+        <a href="/audit_log" class="admin-card purple">
+
+            <div class="card-icon">📋</div>
+
+            <h2>View System Logs</h2>
+
+            <p>
+                Review security and activity log records.
+            </p>
+
+        </a>
+
+        <a href="/view_staff" class="admin-card teal">
+
+            <div class="card-icon">👥</div>
+
+            <h2>View Staff Accounts</h2>
+
+            <p>
+                Monitor existing staff account information.
+            </p>
+
+        </a>
+
+    </div>
+
+    <div class="logout-section">
+
+        <a href="/logout" class="logout-btn">
+
+            🚪 Logout
+
+        </a>
+
+    </div>
+
+</div>
+</div>
 </body>
 </html>

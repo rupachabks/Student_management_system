@@ -1,22 +1,50 @@
-<h1>Edit Staff Account</h1>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Staff Account</title>
 
-<form method="POST">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='edit_staff.css') }}">
+</head>
 
-    Username
+<body>
 
-    <br>
+<div class="container">
 
-    <input
-        type="text"
-        name="username"
-        value="{{ staff[1] }}">
+    <div class="card">
 
-    <br><br>
+        <h1>Edit Staff Account</h1>
 
-    <button type="submit">
+        <form method="POST">
 
-        Update Staff
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
 
-    </button>
+            <div class="form-group">
 
-</form>
+                <label>Username</label>
+
+                <input type="text"
+                       name="username"
+                       value="{{ staff[1] }}"
+                       required>
+
+            </div>
+
+            <button type="submit">
+                Update Staff Account
+            </button>
+
+        </form>
+
+        <a href="/view_staff" class="back-btn">
+            ← Back to Staff Management
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
